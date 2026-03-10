@@ -1,0 +1,24 @@
+import AddTask from "./AddTask"
+import TasksCount from "./TasksCount"
+import TasksList from "./TasksList"
+import { useState } from "react"
+
+function TaskManager() {
+    let[tasks,setTasks]=useState([]);
+    //add new task
+    const addNewTask=(taskObj)=>{
+        setTasks([...tasks,taskObj])
+    }
+    return (
+    <div>
+        <h1 className="text-7xl text-blue-300 mb-10 text-center">TaskManager</h1>
+        <div className="flex justify justify-around">
+            <AddTask addNewTask={addNewTask}/>
+            <TasksList tasks={tasks} />
+            <TasksCount tasks={tasks} />
+        </div>
+    </div>
+    )
+}
+
+export default TaskManager
